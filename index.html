@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamCountdown | Premium Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <header id="hero-section" class="glass-card hero">
+            <div class="hero-content">
+                <span class="badge neon-pulse">Next Exam</span>
+                <h1 id="hero-title">No Exams Scheduled</h1>
+                <div class="timer-display">
+                    <div class="time-unit"><span id="hero-days">00</span><small>Days</small></div>
+                    <div class="time-unit"><span id="hero-hours">00</span><small>Hrs</small></div>
+                    <div class="time-unit"><span id="hero-mins">00</span><small>Mins</small></div>
+                    <div class="time-unit"><span id="hero-secs">00</span><small>Secs</small></div>
+                </div>
+            </div>
+        </header>
+
+        <div class="action-bar">
+            <h2>Your Dashboard</h2>
+            <button id="open-modal-btn" class="btn-primary">
+                <i class="fas fa-plus"></i> New Exam
+            </button>
+        </div>
+
+        <main id="exam-grid" class="exam-grid"></main>
+    </div>
+
+    <div id="exam-modal" class="modal">
+        <div class="modal-content glass-card">
+            <h3><i class="fas fa-edit"></i> Plan New Exam</h3>
+            <div class="input-group">
+                <label>Exam Name</label>
+                <input type="text" id="exam-name" placeholder="e.g., Data Structures & Algorithms">
+            </div>
+            <div class="input-group">
+                <label>Date and Time</label>
+                <input type="datetime-local" id="exam-date">
+            </div>
+            <div class="input-group">
+                <label>Difficulty Level</label>
+                <select id="exam-priority">
+                    <option value="easy">Easy (Green)</option>
+                    <option value="medium" selected>Medium (Yellow)</option>
+                    <option value="hard">Hard (Red)</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button onclick="addExam()" class="btn-success">Save</button>
+                <button id="close-modal-btn" class="btn-danger">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="topic-modal" class="modal">
+        <div class="modal-content glass-card">
+            <h3><i class="fas fa-tasks"></i> Topic Management</h3>
+            <p id="target-exam-name" style="color: var(--primary); margin: 10px 0; font-weight: bold; font-size: 1.1rem;"></p>
+
+            <div class="input-group" style="flex-direction: row; gap: 10px; align-items: center;">
+                <input type="text" id="new-topic-name" placeholder="Enter topic..." style="flex: 1;">
+                <button onclick="addTopic()" class="btn-success" style="padding: 12px 20px;">Add</button>
+            </div>
+
+            <ul id="topic-list" style="list-style: none; margin: 20px 0; max-height: 250px; overflow-y: auto; padding: 0;"></ul>
+
+            <div class="modal-actions">
+                <button id="close-topic-modal" class="btn-primary" style="width: 100%;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
